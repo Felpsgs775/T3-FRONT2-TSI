@@ -1,0 +1,267 @@
+/* ---------- Tema (variáveis) ---------- */
+:root {
+  --fundo: #f5f7fb;
+  --card: #ffffff;
+  --texto: #333333;
+  --titulo: #2c3e50;
+  --subtitulo: #444444;
+  --legenda: #666666;
+  --link: #0077cc;
+  --borda: #dddddd;
+  --sombra: rgba(0, 0, 0, 0.08);
+  --th-fundo: #2c3e50;
+  --th-texto: #ffffff;
+  --linha-par: #f2f2f2;
+  --linha-hover: #e6f0ff;
+  --codigo-fundo: #1e1e1e;
+  --codigo-texto: #00ff9c;
+  --input-fundo: #ffffff;
+}
+
+:root[data-tema='escuro'] {
+  --fundo: #11151c;
+  --card: #1a2029;
+  --texto: #d7dde6;
+  --titulo: #e8eef7;
+  --subtitulo: #c3ccd8;
+  --legenda: #9aa5b4;
+  --link: #5ab2ff;
+  --borda: #364050;
+  --sombra: rgba(0, 0, 0, 0.4);
+  --th-fundo: #2d3b52;
+  --th-texto: #f1f5fb;
+  --linha-par: #202733;
+  --linha-hover: #29344a;
+  --codigo-fundo: #0b0e13;
+  --codigo-texto: #00ff9c;
+  --input-fundo: #11151c;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* evita que o menu fixo cubra o título da seção */
+}
+
+body {
+  background-color: var(--fundo);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  color: var(--texto);
+  line-height: 1.6;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+h1 {
+  text-align: center;
+  color: var(--titulo);
+}
+
+h2,
+h3 {
+  color: var(--subtitulo);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--card);
+  box-shadow: 0 2px 8px var(--sombra);
+  transition: background-color 0.25s;
+}
+
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar li {
+  margin: 0;
+}
+
+.toggle-tema {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--fundo);
+  cursor: pointer;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--sombra);
+  transition: background-color 0.25s;
+}
+
+/* ---------- Apresentação ---------- */
+.perfil {
+  display: block;
+  margin: 0 auto 15px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--borda);
+}
+
+.card h2 {
+  text-align: center;
+}
+
+#sobre h2 {
+  text-align: left;
+}
+
+.instagram {
+  text-align: center;
+}
+
+.instagram img {
+  width: 30px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* ---------- Sobre ---------- */
+figure {
+  margin: 0;
+}
+
+figure img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+figcaption {
+  font-size: 0.9em;
+  color: var(--legenda);
+  margin-top: 5px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* ---------- Tabela ---------- */
+.busca input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--input-fundo);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--th-fundo);
+  color: var(--th-texto);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--linha-par);
+}
+
+tbody tr:hover {
+  background-color: var(--linha-hover);
+}
+
+.vazio {
+  color: var(--legenda);
+  text-align: center;
+}
+
+/* ---------- Código ---------- */
+pre {
+  margin: 16px 0 0;
+  padding: 15px;
+  background: var(--codigo-fundo);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+code {
+  color: var(--codigo-texto);
+  font-family: Consolas, monospace;
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
