@@ -160,16 +160,6 @@ a:hover {
   text-align: left;
 }
 
-.instagram {
-  text-align: center;
-}
-
-.instagram img {
-  width: 30px;
-  vertical-align: middle;
-  margin-right: 8px;
-}
-
 /* ---------- Sobre ---------- */
 figure {
   margin: 0;
@@ -263,5 +253,152 @@ code {
   }
   * {
     transition: none !important;
+  }
+}
+
+/* ---------- Redes sociais ---------- */
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.redes li {
+  margin: 0;
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.redes a:hover {
+  background: var(--linha-hover);
+  text-decoration: none;
+}
+
+.redes svg {
+  font-size: 1.2rem;
+}
+
+/* ---------- Versículo ---------- */
+.versiculo {
+  margin: 12px 0 16px;
+  padding: 4px 0 4px 16px;
+  border-left: 4px solid var(--link);
+}
+
+.versiculo p {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.versiculo footer {
+  color: var(--legenda);
+  font-size: 0.95em;
+}
+
+.botao {
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--th-texto);
+  background: var(--th-fundo);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- Menu hambúrguer (escondido no desktop) ---------- */
+.hamburguer {
+  display: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 8px 14px;
+  }
+
+  .hamburguer {
+    display: block;
+  }
+
+  .navbar nav {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+
+  .navbar.aberto nav {
+    display: block;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 6px;
+  }
+
+  .navbar li a {
+    display: block;
+    padding: 12px 4px;
+    border-top: 1px solid var(--borda);
+  }
+
+  .card {
+    width: 94%;
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+    font-size: 0.95rem;
+  }
+
+  .versiculo p {
+    font-size: 1.05rem;
+  }
+
+  pre {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .redes a {
+    padding: 8px 12px;
   }
 }
